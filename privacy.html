@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zetlist — Privacy Policy</title>
+<meta name="description" content="Zetlist collects nothing. There is no account, no server, and no analytics.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #16181c; --muted: #5b6470;
+    --line: rgba(0,0,0,.10); --accent: #3e7c76; --chip: rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101214; --fg: #f2f4f7; --muted: #9aa3ad;
+      --line: rgba(255,255,255,.14); --accent: #66aba3; --chip: rgba(255,255,255,.06);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 44px 22px calc(64px + env(safe-area-inset-bottom));
+  }
+  main { max-width: 640px; margin: 0 auto; }
+  .mark {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-size: 21px; font-weight: 700;
+    margin-bottom: 20px;
+  }
+  h1 { font-size: 27px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.015em; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 34px; }
+  h2 { font-size: 17px; margin: 34px 0 10px; letter-spacing: -.01em; }
+  p { margin: 0 0 14px; }
+  ul { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  .lede {
+    background: var(--chip); border: 1px solid var(--line);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 8px;
+  }
+  .lede p:last-child { margin-bottom: 0; }
+  strong { font-weight: 650; }
+  a { color: var(--accent); }
+  footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line);
+           color: var(--muted); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">✓</div>
+  <h1>Privacy Policy</h1>
+  <p class="sub">Zetlist for iPhone · last updated 21 August 2026</p>
+
+  <div class="lede">
+    <p><strong>Zetlist collects nothing.</strong> There is no account, no server of ours
+    anywhere, no analytics, no advertising, and no third-party SDKs. Your lists are
+    files on your phone.</p>
+  </div>
+
+  <h2>What is stored, and where</h2>
+  <p>Your lists, the items in them, their order, their check marks and their
+  formatting are stored in a database inside the app's own container on your
+  iPhone. Your display preferences — text size, row spacing, which voice language
+  the chip is set to — are stored in the app's own settings on the same phone.
+  None of it is transmitted anywhere. Deleting the app deletes all of it.</p>
+  <p>When you choose <em>Paste shared list</em>, the app reads what you have
+  copied, once, to look for a list in it. Nothing about the clipboard is kept.</p>
+
+  <h2>What we receive</h2>
+  <p>Nothing. We operate no server, so there is nowhere for your data to arrive.
+  We cannot see your lists, cannot recover them if you delete the app, and cannot
+  tell whether you have ever opened it.</p>
+
+  <h2>Voice</h2>
+  <p>When you hold the microphone button, Zetlist asks iOS to transcribe what you
+  say, using Apple's Speech framework. Where your iPhone has the relevant language
+  pack installed, this happens entirely on the device. Where it does not, the
+  Speech framework may send that audio to Apple for transcription, under
+  <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a> rather
+  than ours. Either way the audio is not recorded, stored or transmitted by Zetlist;
+  we receive only the text, on your phone, and it goes straight into your list.</p>
+  <p>The microphone is active only while your finger is held on the button.</p>
+
+  <h2>Sharing a list</h2>
+  <p>When you share a list, the entire list is compressed into the link itself —
+  specifically into the part after the <code>#</code>, which web browsers never
+  send to the server hosting the page. Nothing about your list is uploaded to,
+  stored by, or logged by us; we have no server for it to reach.</p>
+  <p>Be clear about what that does <em>not</em> mean. The link <strong>is</strong>
+  the list. Whichever app you send it through — Messages, email, anything else —
+  stores that link the way it stores any other message, on its own terms. And
+  anyone who has the link can read the list. Send it only to people you mean to.</p>
+  <p>This page and the shared-link landing page are served by GitHub Pages, which
+  as a web host records ordinary request logs, including IP addresses, under
+  <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">GitHub's
+  privacy statement</a>. Those logs cannot contain your list, because the part of
+  the link holding it is never sent to the server.</p>
+
+  <h2>Tracking</h2>
+  <p>Zetlist does not track you across apps or websites, does not use the
+  Advertising Identifier, and shows no advertising. There is no tracking to opt
+  out of.</p>
+
+  <h2>Children</h2>
+  <p>Zetlist collects no personal information from anyone, including children under
+  13, because it collects no personal information at all.</p>
+
+  <h2>Changes</h2>
+  <p>If a future version of Zetlist ever collects anything, this page will say so
+  before that version ships, and the change will be described in the App Store
+  release notes.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy, or anything else: <a href="mailto:kyubin@gmail.com">kyubin@gmail.com</a>.
+  The <a href="support.html">support page</a> covers how the app works.</p>
+
+  <footer>
+    Zetlist is a personal project. It has no company behind it, no funding, and
+    nothing to sell you.
+  </footer>
+</main>
+</body>
+</html>

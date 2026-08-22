@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A shared list</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #16181c;
+    --muted: #6b7280;
+    --line: rgba(0,0,0,.10);
+    --accent: #3e7c76;
+    --accent-fg: #ffffff;
+    --chip: rgba(0,0,0,.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101214;
+      --fg: #f2f4f7;
+      --muted: #9aa3ad;
+      --line: rgba(255,255,255,.14);
+      --accent: #66aba3;
+      --accent-fg: #08110f;
+      --chip: rgba(255,255,255,.07);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 28px 20px calc(28px + env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 380px; }
+  .mark {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--accent); color: var(--accent-fg);
+    display: grid; place-items: center;
+    font-size: 22px; font-weight: 700; margin-bottom: 18px;
+  }
+  h1 { font-size: 21px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.01em; }
+  p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+  .btn {
+    display: block; width: 100%; text-align: center;
+    padding: 14px 18px; border-radius: 13px;
+    font-size: 16px; font-weight: 600; text-decoration: none;
+    border: 1px solid transparent; cursor: pointer;
+    font-family: inherit; margin-bottom: 10px;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); }
+  .btn-secondary { background: var(--chip); color: var(--fg); border-color: var(--line); }
+  .hint { font-size: 12.5px; color: var(--muted); margin: 16px 0 0; }
+  .hint code { font-size: 12px; background: var(--chip); padding: 1px 5px; border-radius: 4px; }
+  /* The success state is hidden until the script has a token.
+     Inverted deliberately: with JavaScript off, or on a browser
+     without URLSearchParams, the old default showed "Someone
+     shared a checklist with you" above an Open button wired to
+     "#" — the worst of both states. Now the honest one renders. */
+  #ok { display: none; }
+  #bad h1 { margin-bottom: 10px; }
+  [hidden] { display: none !important; }
+</style>
+  <meta name="description" content="Open a shared checklist in Zetlist.">
+  <meta property="og:title" content="Someone shared a checklist with you">
+  <meta property="og:description" content="Tap to open it in Zetlist. The whole list travels inside the link, so nothing is stored on any server.">
+  <meta name="twitter:card" content="summary">
+  <noscript>
+    <style>#bad h1::after { content: " — turn on JavaScript"; }</style>
+  </noscript>
+</head>
+<body>
+<main>
+  <div id="ok" hidden>
+    <div class="mark">✓</div>
+    <h1>Someone shared a checklist with you</h1>
+    <p>Open it in Zetlist and it'll appear as a new list, with its colours and formatting intact.</p>
+
+    <a class="btn btn-primary" id="open" href="#">Open in Zetlist</a>
+    <!-- Point this at the TestFlight invite or App Store page. Setting `href`
+         is enough: the script below unhides it once it has somewhere to go, so
+         nobody has to remember to remove the `hidden` attribute as well. Left
+         empty, it stays hidden rather than sending people to the App Store
+         home page. -->
+    <a class="btn btn-secondary" id="get" href="" hidden>Get Zetlist for iPhone</a>
+    <button class="btn btn-secondary" id="copy" type="button">Copy link</button>
+
+    <!-- Two audiences, and the page used to address only one of them. With no
+         download link configured, a recipient WITHOUT the app saw exactly one
+         button — "Open in Zetlist" — which navigates to zetlist:// and
+         produces Safari's "the address is invalid". The page's entire reason
+         for existing is that person. -->
+    <p class="hint">
+      Don&#39;t have Zetlist yet? This link won't open until the app is installed —
+      the whole list travels inside the link, so it will still work later.
+    </p>
+    <p class="hint">
+      Already have the app but nothing happened? Tap <strong>Copy link</strong>,
+      then in Zetlist tap <code>⋯</code> → <strong>Paste shared list</strong>.
+    </p>
+  </div>
+
+  <div id="bad">
+    <div class="mark">?</div>
+    <h1>Nothing to open</h1>
+    <p>This link doesn't carry a list. Ask whoever sent it to share it again — the
+       whole list travels inside the link, so it has to be copied in full.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  // The list lives in the fragment, which never reaches this server.
+  // Matched, not decoded. `URLSearchParams` is iOS Safari 10.3+, and on
+  // anything older its constructor throws, aborting this whole function and
+  // leaving the page in whichever state the markup shipped in. A regex works
+  // everywhere and, because it only accepts the base64url alphabet, it also
+  // rejects junk before it can be pasted into a URL.
+  // Both shapes, matching ShareService.extractToken, which accepts a
+  // fragment or a query. The page read only the fragment.
+  var match = /(?:^|[#&?])l=([A-Za-z0-9\-_]+)/.exec(location.hash + location.search);
+  var token = match && match[1];
+
+  if (!token) return;   // the markup already shows the "nothing to open" state
+
+  // A download link is only shown once it points somewhere.
+  var get = document.getElementById("get");
+  if (get.getAttribute("href")) { get.hidden = false; }
+
+  document.getElementById("bad").hidden = true;
+  document.getElementById("ok").hidden = false;
+  document.getElementById("ok").style.display = "block";
+
+  var appURL = "zetlist://import#l=" + token;
+  document.getElementById("open").href = appURL;
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var button = this;
+    var done = function () {
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = "Copy link"; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(done, done);
+    } else {
+      var field = document.createElement("textarea");
+      field.value = location.href;
+      document.body.appendChild(field);
+      field.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(field);
+      done();
+    }
+  });
+
+  // No automatic hand-off: iOS has blocked custom-scheme navigation outside a
+  // real tap since iOS 9, and attempting it only risks Safari's "address is
+  // invalid" banner. The Open button below is a genuine user gesture, which
+  // works.
+})();
+</script>
+</body>
+</html>
